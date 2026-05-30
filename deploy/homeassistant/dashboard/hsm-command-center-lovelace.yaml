@@ -1,0 +1,177 @@
+# Home Assistant Command Center - Real Device Dashboard
+title: 家庭智控中枢
+
+views:
+  - title: 指挥中枢
+    path: command-center
+    icon: mdi:view-dashboard
+    theme: HSM Neon Pulse
+    cards:
+      - type: markdown
+        title: 今日总览
+        content: >
+          ## 家庭智控总览
+          - 一眼看全家设备在线状态、场景触发与核心环境信息。  
+          - 下方是按房间分组的核心控制区域（灯光、空调、插座、传感器、媒体）  
+
+      - type: horizontal-stack
+        cards:
+          - type: weather-forecast
+            entity: weather.forecast_wo_de_jia
+            name: 外部天气
+          - type: entities
+            title: 一键模式
+            show_header_toggle: false
+            entities:
+              - scene.chi_jia_mo_shi
+              - scene.hui_jia_mo_shi
+
+      - type: glance
+        title: 关键状态
+        columns: 4
+        show_state: true
+        entities:
+          - person.soyo
+          - person.agent
+          - sensor.backup_backup_manager_state
+          - sensor.backup_next_scheduled_automatic_backup
+          - sensor.backup_last_successful_automatic_backup
+          - sensor.backup_last_attempted_automatic_backup
+
+      - type: entities
+        title: 冷暖核心（全屋空调）
+        show_header_toggle: false
+        entities:
+          - climate.ke_ting_kong_diao
+          - climate.can_ting_kong_diao
+          - climate.zhu_wo_kong_diao
+          - climate.er_tong_fang_kong_diao
+          - climate.lao_ren_fang_kong_diao
+          - climate.xin_feng_kai_guan
+
+      - type: grid
+        title: 客厅
+        columns: 2
+        cards:
+          - type: entities
+            title: 客厅空调与场景
+            show_header_toggle: false
+            entities:
+              - climate.ke_ting_kong_diao
+              - scene.chi_jia_mo_shi
+              - scene.hui_jia_mo_shi
+          - type: entities
+            title: 客厅网关/状态
+            show_header_toggle: false
+            entities:
+              - sensor.xiaomi_cn_1153123646_hub1_ip_address_p_2_2
+              - binary_sensor.chuangmi_cn_1109918700_81ac1_nas_direct_storage_p_17_2
+              - binary_sensor.chuangmi_cn_1109918700_81ac1_ptz_camera_p_2_10
+
+      - type: grid
+        title: 餐厅
+        columns: 2
+        cards:
+          - type: entities
+            title: 餐厅光照
+            show_header_toggle: false
+            entities:
+              - light.lemesh_cn_1124776289_wy0c15_s_2_light
+              - switch.lemesh_cn_1124776289_wy0c15_flex_switch_p_2_6
+          - type: entities
+            title: 餐厅环境
+            show_header_toggle: false
+            entities:
+              - climate.can_ting_kong_diao
+
+      - type: grid
+        title: 厨房与水浸
+        columns: 2
+        cards:
+          - type: entities
+            title: 厨房泄漏感知
+            show_header_toggle: false
+            entities:
+              - binary_sensor.lumi_cn_blt_3_1mcerr3l4c801_bmcn01_submersion_state_p_2_1
+              - sensor.lumi_cn_blt_3_1mcerr3l4c801_bmcn01_battery_level_p_3_1
+          - type: entities
+            title: 弱电箱温湿度
+            show_header_toggle: false
+            entities:
+              - sensor.miaomiaoc_cn_blt_3_14eile604lo00_t2_relative_humidity_p_2_2
+              - sensor.miaomiaoc_cn_blt_3_14eile604lo00_t2_temperature_p_2_1
+
+      - type: grid
+        title: 主卧 / 次卫 / 阳台 / 主卫
+        columns: 2
+        cards:
+          - type: entities
+            title: 主卧净化与环境
+            show_header_toggle: false
+            entities:
+              - fan.zhimi_cn_314707504_v6_s_2_air_purifier
+              - light.zhimi_cn_314707504_v6_s_5_indicator_light
+              - sensor.zhimi_cn_314707504_v6_temperature_p_3_3
+              - sensor.zhimi_cn_314707504_v6_relative_humidity_p_3_1
+              - sensor.zhimi_cn_314707504_v6_pm2_5_density_p_3_2
+              - switch.zhimi_cn_314707504_v6_alarm_p_6_1
+              - switch.zhimi_cn_314707504_v6_physical_controls_locked_p_7_1
+          - type: entities
+            title: 次卫与主卫泄漏监测
+            show_header_toggle: false
+            entities:
+              - binary_sensor.lumi_cn_blt_3_1mcetcrd8ck02_bmcn01_submersion_state_p_2_1
+              - sensor.lumi_cn_blt_3_1mcetcrd8ck02_bmcn01_battery_level_p_3_1
+              - binary_sensor.lumi_cn_blt_3_1mceu43d8c400_bmcn01_submersion_state_p_2_1
+              - sensor.lumi_cn_blt_3_1mceu43d8c400_bmcn01_battery_level_p_3_1
+
+      - type: grid
+        title: 阳台 / 运动房
+        columns: 2
+        cards:
+          - type: entities
+            title: 阳台泄漏 + 温湿度
+            show_header_toggle: false
+            entities:
+              - binary_sensor.lumi_cn_blt_3_1mcev6qn0ck00_bmcn01_submersion_state_p_2_1
+              - sensor.lumi_cn_blt_3_1mcev6qn0ck00_bmcn01_battery_level_p_3_1
+          - type: media-control
+            entity: media_player.xiaomi_cn_901880730_mih1
+
+      - type: entities
+        title: 运动房 TV 控制
+        show_header_toggle: false
+        entities:
+          - media_player.xiaomi_cn_901880730_mih1
+          - binary_sensor.xiaomi_cn_901880730_mih1_state_playing_p_7_1
+          - switch.xiaomi_cn_901880730_mih1_is_on_p_8_1
+          - switch.xiaomi_cn_901880730_mih1_no_disturb_p_9_1
+          - switch.xiaomi_cn_901880730_mih1_sleep_mode_p_2_2
+          - sensor.xiaomi_cn_901880730_mih1_platform_id_p_12_1
+
+      - type: entities
+        title: 书房
+        show_header_toggle: false
+        entities:
+          - sensor.epson_l6270_series
+          - sensor.epson_l6270_series_black_ink
+          - sensor.epson_l6270_series_cyan_ink
+          - sensor.epson_l6270_series_magenta_ink
+          - sensor.epson_l6270_series_yellow_ink
+          - switch.yi_wei_kai_guan_switch_1
+
+      - type: entities
+        title: 未分区智能开关（备用）
+        show_header_toggle: false
+        entities:
+          - switch.er_wei_kai_guan_1_switch_1
+          - switch.er_wei_kai_guan_1_switch_2
+          - switch.er_wei_kai_guan_2_switch_1
+          - switch.er_wei_kai_guan_2_switch_2
+          - switch.san_wei_kai_guan_switch_1
+          - switch.san_wei_kai_guan_switch_2
+          - switch.san_wei_kai_guan_switch_3
+          - switch.san_wei_zhi_neng_kai_guan_i7_switch_1
+          - switch.san_wei_zhi_neng_kai_guan_i7_switch_2
+          - switch.yang_tai_yi_wei_kai_guan_switch_1
+          - switch.yi_wei_kai_guan_switch_1_2

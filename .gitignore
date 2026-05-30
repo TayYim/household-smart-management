@@ -49,10 +49,20 @@ env/
 .env
 .env.local
 .env.*.local
+*.env
+
+# Local secrets
+/token.hatoken.txt
 
 # Logs
 *.log
 logs/
+
+# Home Assistant runtime/config data should live on the NAS, not in this repo.
+config/
+*.db
+*.db-shm
+*.db-wal
 
 # Misc
 *.tmp
